@@ -1,0 +1,162 @@
+/*
+
+Your list of snippets is a dictionary in which each element is a snippet.
+Each snippet, in turn, is a dictionary in which each key-value pair represents a property of the snippet.
+Below is a snippet template.
+You can just copy it to the snippets dictionary and uncomment and edit it.
+
+// _____________________ Snippet Template With Comments _____________________
+
+"COMMAND_NAME": { // HERE IS THE INTERNAL NAME OF THE SNIPPET
+    "prefix": "snippet_name", // HERE GOES THE LABEL/DISPLAY NAME OF THE SNIPPET
+    "description": "description", // HERE GOES THE DESCRIPTION OF THE SNIPPET
+    "body" : ["LIST OF LINES"] // THE BODY IS A LIST OF STRINGS, WHERE EACH STRING IS A LINE
+}
+
+
+// _____________________ Clean Snippet Template Without Comments _____________________
+
+"COMMAND_NAME": {
+    "prefix": "snippet_name",
+    "description": "description",
+    "body" : ["LIST OF LINES"]
+}
+
+
+*/
+
+{
+    "BPY_INIT_FILE_TEMPLATE": {
+        "prefix": "bpy_init_template",
+        "description": "Creates a template for a Blender add-on __init__.py file",
+        "body": [
+            "import bpy",
+            "",
+            "if bpy.context.preferences.view.show_developer_ui:",
+            "    from .__refresh__ import reload_addon",
+            "    reload_addon(__name__)",
+            "",
+            "",
+            "from .addon import register_addon, unregister_addon",
+            "",
+            "bl_info = {",
+            "    \"name\": \"KOI Fast Output Setup\",",
+            "    \"author\": \"Guilherme Maia\",",
+            "    \"version\": (1, 1, 0),",
+            "    \"blender\": (4, 2, 0),",
+            "    \"location\": \"Compositor Side Panel\",",
+            "    \"description\": \"This tool automates the process of outputting denoised renders.\",",
+            "    \"warning\": \"In Development\",",
+            "    \"category\": \"Pipeline\",",
+            "}",
+            "",
+            "",
+            "def register() -> None:",
+            "    register_addon()",
+            "",
+            "",
+            "def unregister() -> None:",
+            "    unregister_addon()",
+            "",
+        ],
+    },
+    "BPY_REFRESH_FILE_TEMPLATE": {
+        "prefix": "bpy_refresh_template",
+        "description": "Creates a template for a Blender add-on __refresh__.py file.",
+        "body": [
+            "def reload_addon(entry_file_name: str) -> None:",
+            "    import sys",
+            "    ",
+            "    dotted_name = entry_file_name + \".\"",
+            "    for name in tuple(sys.modules):",
+            "        if name.startswith(dotted_name):",
+            "            del sys.modules[name]",
+        ],
+    },
+    "BPY_PANEL_TEMPLATE": {
+        "prefix": "bpy_panel_template",
+        "description": "Creates a template for a Blender add-on panel.",
+        "body": [
+            "class SPACETYPE_PT_addon_name(bpy.types.Panel):",
+            "    bl_label = \"Panel Name\"  # REQUIRED: Label displayed at the top of the panel",
+            "    bl_idname = \"SPACETYPE_PT_addon_name\"  # REQUIRED: Unique panel identifier",
+            "    bl_space_type = 'VIEW_3D'  # REQUIRED: Interface area where the panel will appear",
+            "    bl_region_type = 'UI'  # REQUIRED: Interface region (UI = sidebar)",
+            "    bl_category = \"Example\"  # REQUIRED: Sidebar tab name",
+            "    bl_context = \"\"  # Optional: Specific context in which the panel appears",
+            "    bl_parent_id = \"Parent panel idname\"  # Optional: Defines a parent panel",
+            "    bl_order = 0  # Optional: Tries to force the panel's order",
+            "",
+            "    bl_options = {'DEFAULT_CLOSED'}  # Panel options (e.g. start collapsed)",
+            "",
+            "    @classmethod",
+            "    def poll(cls, context):",
+            "        raise NotImplementedError(\"The poll method must be implemented.\")",
+            "",
+            "    def draw(self, context):  # REQUIRED: Defines the panel's interface",
+            "        raise NotImplementedError(\"The draw method must be implemented.\")",
+        ],
+    },
+    "BPY_OPERATOR_TEMPLATE": {
+        "prefix": "bpy_operator_template",
+        "description": "Creates a template for a Blender add-on operator.",
+        "body": [
+            "class CONTEXT_OT_addon_name(bpy.types.Operator):",
+            "    bl_idname = \"category.operator\"  # REQUIRED: Unique operator identifier (myaddon.name)",
+            "    bl_label = \"Operator Name\"  # REQUIRED: Label displayed in the interface",
+            "    bl_description = \"Description of what the operator does\"  # Tooltip displayed when hovering over the operator",
+            "    bl_options = {'REGISTER', 'UNDO'}  # Operator options (e.g. show in the operator history, support undo)",
+            "",
+            "    @classmethod",
+            "    def poll(cls, context):",
+            "        raise NotImplementedError(\"The poll method must be implemented.\")",
+            "",
+            "    def execute(self, context):  # REQUIRED: Main method executed when the operator is invoked",
+            "        raise NotImplementedError(\"The execute method must be implemented.\")",
+        ]
+    },
+    "BPY_REGISTER_TEMPLATE": {
+        "prefix": "bpy_register_template",
+        "description": "Creates a template for a Blender add-on register-unregister functions.",
+        "body" : [
+            "classes_to_register = []",
+            "",
+            "",
+            "def register() -> None:",
+            "    import bpy",
+            "    for cls in classes_to_register:",
+            "        bpy.utils.register_class(cls)",
+            "",
+            "",
+            "def unregister() -> None:",
+            "    import bpy",
+            "    for cls in reversed(classes_to_register):",
+            "        bpy.utils.unregister_class(cls)",
+        ]
+    },
+    "BPY_PREFERENCES_FILE_TEMPLATE": {
+        "prefix": "bpy_preferences_template",
+        "description": "Creates a template for a Blender add-on preferences file",
+        "body" : [
+            "import bpy",
+            "",
+            "",
+            "class KOI_Tools_Preferences(bpy.types.AddonPreferences):",
+            "    bl_idname = __package__.split('.')[0]",
+            "",
+            "    # Properties go here. Should be classes from bpy.props to work properly",
+            "",
+            "    def draw(self, context) -> None: # REQUIRED: This will be show in blender preferences > Add-ons",
+            "        raise NotImplementedError(\"The draw method must be implemented.\")",
+            "",
+            "",
+            "",
+            "def register_preferences() -> None:",
+            "    bpy.utils.register_class(KOI_Tools_Preferences)",
+            "",
+            "",
+            "def unregister_preferences() -> None:",
+            "    bpy.utils.unregister_class(KOI_Tools_Preferences)",
+        ]
+    }
+}
